@@ -1,0 +1,102 @@
+# ========================================
+# Dependencies
+# ========================================
+/vendor/
+composer.lock
+
+# ========================================
+# Environment & Config
+# ========================================
+.env
+.env.local
+.env.*.local
+config/app.local.php
+
+# ========================================
+# IDE & Editor
+# ========================================
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# ========================================
+# Operating System
+# ========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ========================================
+# Logs & Cache
+# ========================================
+*.log
+/logs/
+/cache/
+/tmp/
+storage/logs/
+storage/cache/
+
+# ========================================
+# Uploads & User Generated
+# ========================================
+/public/uploads/
+/storage/uploads/
+
+# ========================================
+# Testing
+# ========================================
+/coverage/
+.phpunit.result.cache
+phpunit.xml
+
+# ========================================
+# Build & Compiled
+# ========================================
+/node_modules/
+/dist/
+/build/
+*.css.map
+*.js.map
+
+# ========================================
+# Security - NEVER COMMIT THESE!
+# ========================================
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+passwords.txt
+secrets.txt
+credentials.txt
+
+# ========================================
+# Temporary Files
+# ========================================
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# ========================================
+# Database
+# ========================================
+*.sql
+*.sqlite
+*.db
+!database/schema.sql
+!database/migrations/*.sql
+
+# ========================================
+# Project Specific - Delete after testing
+# ========================================
+/public/reset_password.php

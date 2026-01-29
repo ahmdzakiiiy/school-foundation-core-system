@@ -1,6 +1,6 @@
 <?php
 /**
- * School Management Index Page
+ * School Management Index Page (Refactored with Components)
  * @var array $schools School list
  */
 
@@ -8,18 +8,22 @@ $schools = $schools ?? [];
 ?>
 
 <div class="space-y-6">
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-            <h1 class="text-2xl font-bold text-gray-800">Manajemen Sekolah</h1>
-            <p class="text-gray-500 mt-1">Kelola sekolah dalam yayasan</p>
-        </div>
-        <a href="<?= url('/schools/create') ?>" 
-           class="inline-flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            Tambah Sekolah
-        </a>
-    </div>
+    <?php component('page-header', [
+        'title' => 'Manajemen Sekolah',
+        'subtitle' => 'Kelola sekolah dalam yayasan',
+        'actions' => [
+            ['label' => 'Tambah Sekolah', 'href' => '/schools/create', 'icon' => 'plus', 'primary' => true]
+        ]
+    ]); ?>
+    
+    <?php if (empty($schools)): ?>
+        <?php component('empty-state', [
+            'icon' => 'school',
+            'title' => 'Belum ada sekolah',
+            'message' => 'Mulai dengan menambahkan sekolah pertama ke yayasan',
+            'action' => ['label' => 'Tambah Sekolah', 'href' => '/schools/create', 'icon' => 'plus']
+        ]); ?>
+    <?php else: ?>
     
     <!-- Schools Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -29,9 +33,10 @@ $schools = $schools ?? [];
                 <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center">
                     <i data-lucide="school" class="w-6 h-6 text-primary-600"></i>
                 </div>
-                <span class="px-2 py-1 text-xs font-medium rounded-full <?= $school['is_active'] ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' ?>">
-                    <?= $school['is_active'] ? 'Aktif' : 'Nonaktif' ?>
-                </span>
+                <?php component('badge', [
+                    'label' => $school['is_active'] ? 'Aktif' : 'Nonaktif',
+                    'color' => $school['is_active'] ? 'green' : 'gray'
+                ]); ?>
             </div>
             
             <h3 class="font-semibold text-gray-800 mb-1"><?= e($school['name']) ?></h3>
@@ -55,44 +60,22 @@ $schools = $schools ?? [];
         </div>
         <?php endforeach; ?>
     </div>
+    
+    <?php endif; ?>
 </div>
 
-<!-- Delete Modal -->
-<div id="deleteModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-    <div class="bg-white rounded-xl p-6 max-w-md w-full mx-4">
-        <div class="text-center">
-            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <i data-lucide="alert-triangle" class="w-6 h-6 text-red-600"></i>
-            </div>
-            <h3 class="text-lg font-semibold text-gray-800 mb-2">Hapus Sekolah?</h3>
-            <p class="text-gray-500 mb-6">
-                Anda yakin ingin menghapus sekolah <strong id="deleteSchoolName"></strong>?
-            </p>
-            <form id="deleteForm" method="POST">
-                <?= csrf_field() ?>
-                <div class="flex gap-3">
-                    <button type="button" onclick="closeDeleteModal()" 
-                            class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
-                        Batal
-                    </button>
-                    <button type="submit" 
-                            class="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
-                        Hapus
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
+<?php component('delete-modal', [
+    'id' => 'deleteModal',
+    'title' => 'Hapus Sekolah?',
+    'nameId' => 'deleteSchoolName',
+    'formId' => 'deleteForm',
+    'message' => 'Anda yakin ingin menghapus sekolah <strong id="deleteSchoolName"></strong>?'
+]); ?>
 
 <script>
 function confirmDelete(id, name) {
     document.getElementById('deleteSchoolName').textContent = name;
     document.getElementById('deleteForm').action = '<?= url('/schools/') ?>' + id + '/delete';
     document.getElementById('deleteModal').classList.remove('hidden');
-}
-
-function closeDeleteModal() {
-    document.getElementById('deleteModal').classList.add('hidden');
 }
 </script>
